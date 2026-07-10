@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Theme tokens. Light ("paper") is the default identity; dark inverts the
+   surfaces but keeps the same signal colors, because cobalt and focus-lock
+   green mean the same thing in both.
+   --------------------------------------------------------------------------- */
+:root {
+  --paper: 245 245 246;
+  --surface: 255 255 255;
+  --ink: 13 13 15;
+  --graphite: 113 113 122;
+  --rule: 225 225 229;
+  --cobalt: 36 56 232;
+  --lock: 15 169 104;
+  --alert: 217 45 32;
+  color-scheme: light;
+}
+
+html.dark {
+  --paper: 12 12 14;
+  --surface: 22 22 25;
+  --ink: 240 240 242;
+  --graphite: 148 148 158;
+  --rule: 42 42 48;
+  --cobalt: 122 137 255;
+  --lock: 52 199 133;
+  --alert: 248 113 113;
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04";
+}
+
+/* Monospace readouts: the numeric voice of the whole interface.
+   Kept in @layer components so page-level utilities can still override it. */
+@layer components {
+  .readout {
+    @apply font-mono text-[11px] uppercase tracking-readout text-graphite;
+  }
+}
+
+/* High contrast: darken hairlines and secondary text. */
+html.hc {
+  --rule: 120 120 130;
+  --graphite: 40 40 48;
+}
+html.hc.dark {
+  --rule: 160 160 170;
+  --graphite: 225 225 232;
+}
+
+/* Motion: honored from the OS and from the in-app toggle. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html.no-anim *,
+html.no-anim *::before,
+html.no-anim *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+::selection {
+  background: rgb(var(--cobalt) / 0.16);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--rule)) transparent;
+}
